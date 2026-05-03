@@ -1,0 +1,27 @@
+{
+  "name": "binarysearchtree",
+  "version": "1.0.0",
+  "description": "Building a binary search tree (BST) for the Odin Project course.",
+  "main": "index.js",
+  "scripts": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbdulRhmanHS/BinarySearchTree.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AbdulRhmanHS/BinarySearchTree/issues"
+  },
+  "homepage": "https://github.com/AbdulRhmanHS/BinarySearchTree#readme",
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.3",
+    "babel-jest": "^30.3.0",
+    "jest": "^30.3.0"
+  }
+}
