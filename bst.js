@@ -6,11 +6,11 @@ class Node {
   }
 }
 
-class Tree {
+export class Tree {
   constructor(arr) {
-    _sort(arr);
-    _removeDuplicates(arr);
-    this.root = _buildTree(arr, 0, arr.length - 1);
+    let cleanArr = [];
+    cleanArr = [...new Set(_sort(arr))];
+    this.root = _buildTree(cleanArr, 0, cleanArr.length - 1);
   }
 }
 
@@ -39,8 +39,8 @@ function _sort(arr) {
   if (size <= 1) return arr;
 
   // Dividing
-  const left = mergeSort(arr.slice(0, mid));
-  const right = mergeSort(arr.slice(mid));
+  const left = _sort(arr.slice(0, mid));
+  const right = _sort(arr.slice(mid));
 
   // Merging
   let i = 0;
@@ -56,4 +56,30 @@ function _sort(arr) {
   return merged.concat(left.slice(i)).concat(right.slice(j));
 }
 
-function _removeDuplicates() {}
+export const getHeight = (node) => {
+  if (node === null) return -1;
+  return Math.max(getHeight(node.left), getHeight(node.right)) + 1;
+};
+
+const prettyPrint = (node, prefix = "", isLeft = true) => {
+  if (node === null || node === undefined) {
+    return;
+  }
+
+  prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
+  console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
+  prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
+};
+
+// For visualizing results
+// const tree0 = new Tree([...Array(2).keys()].map((i) => i + 1));
+// const tree1 = new Tree([...Array(4).keys()].map((i) => i + 1));
+// const tree2 = new Tree([...Array(8).keys()].map((i) => i + 1));
+// const tree3 = new Tree([...Array(16).keys()].map((i) => i + 1));
+
+// const trees = [tree0, tree1, tree2, tree3];
+
+// for (const tree of trees) {
+//   console.log(`Height = ${getHeight(tree.root)}`);
+//   prettyPrint(tree.root);
+// }

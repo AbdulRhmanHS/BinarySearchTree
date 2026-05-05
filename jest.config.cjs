@@ -1,6 +1,7 @@
 module.exports = {
   transform: {
-    "^.+\\.js$": ["babel-jest", { sourceMaps: "inline" }],
+    "^.+\\.[jt]sx?$": ["babel-jest", { sourceMaps: "inline" }],
   },
+  transformIgnorePatterns: ["/node_modules/(?!(@babel|jest-)/)"],
   testEnvironment: "node",
 };

@@ -4,7 +4,7 @@
   "description": "Building a binary search tree (BST) for the Odin Project course.",
   "main": "index.js",
   "scripts": {
-    "test": "test"
+    "test": "jest"
   },
   "repository": {
     "type": "git",
@@ -13,7 +13,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/AbdulRhmanHS/BinarySearchTree/issues"
   },
