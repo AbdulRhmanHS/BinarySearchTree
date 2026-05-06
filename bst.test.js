@@ -69,4 +69,70 @@ describe("Tree", () => {
       expect(tree.includes(1001)).toBeFalsy();
     });
   });
+
+  describe("insert", () => {
+    test("should insert into empty tree", () => {
+      const tree = new Tree([]);
+      tree.insert(10);
+
+      expect(tree.root.data).toBe(10);
+      expect(tree.root.left).toBeNull();
+      expect(tree.root.right).toBeNull();
+    });
+
+    test("should insert smaller values to the left", () => {
+      const tree = new Tree([20]);
+      tree.insert(10);
+
+      expect(tree.root.data).toBe(20);
+      expect(tree.root.left.data).toBe(10);
+      expect(tree.root.right).toBeNull();
+    });
+
+    test("should insert larger values to the right", () => {
+      const tree = new Tree([20]);
+      tree.insert(30);
+
+      expect(tree.root.data).toBe(20);
+      expect(tree.root.left).toBeNull();
+      expect(tree.root.right.data).toBe(30);
+    });
+
+    test("should handle multiple insertions correctly", () => {
+      const tree = new Tree([50]);
+      tree.insert(30);
+      tree.insert(70);
+      tree.insert(20);
+      tree.insert(40);
+
+      expect(tree.root.data).toBe(50);
+      expect(tree.root.left.data).toBe(30);
+      expect(tree.root.right.data).toBe(70);
+      expect(tree.root.left.left.data).toBe(20);
+      expect(tree.root.left.right.data).toBe(40);
+    });
+
+    test("should not insert duplicate values", () => {
+      const tree = new Tree([50, 30, 70]);
+      const originalStructure = JSON.stringify(tree.root);
+
+      tree.insert(50);
+      tree.insert(30);
+      tree.insert(70);
+
+      expect(JSON.stringify(tree.root)).toBe(originalStructure);
+    });
+
+    test("should handle negative numbers", () => {
+      const tree = new Tree([0]);
+      tree.insert(-10);
+      tree.insert(-5);
+      tree.insert(5);
+
+      expect(tree.root.data).toBe(0);
+      expect(tree.root.left.data).toBe(-10);
+      expect(tree.root.left.right.data).toBe(-5);
+      expect(tree.root.right.data).toBe(5);
+    });
+  });
 });

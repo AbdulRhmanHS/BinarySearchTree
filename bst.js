@@ -30,6 +30,35 @@ export class Tree {
 
     return isFound;
   }
+
+  insert(value) {
+    let tmp = this.root;
+    let prev = null;
+
+    if (!tmp) {
+      this.root = new Node(value);
+      return;
+    }
+
+    // Traverse the tree
+    while (tmp) {
+      if (tmp.data === value) {
+        return;
+      } else if (tmp.data < value) {
+        prev = tmp;
+        tmp = tmp.right;
+      } else {
+        prev = tmp;
+        tmp = tmp.left;
+      }
+    }
+
+    if (prev.data > value) {
+      prev.left = new Node(value);
+    } else {
+      prev.right = new Node(value);
+    }
+  }
 }
 
 function _buildTree(arr, start, end) {
