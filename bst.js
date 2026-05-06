@@ -12,6 +12,24 @@ export class Tree {
     cleanArr = [...new Set(_sort(arr))];
     this.root = _buildTree(cleanArr, 0, cleanArr.length - 1);
   }
+
+  includes(value) {
+    let isFound = false;
+    let tmp = this.root;
+
+    while (tmp) {
+      if (tmp.data === value) {
+        isFound = true;
+        break;
+      } else if (tmp.data < value) {
+        tmp = tmp.right;
+      } else {
+        tmp = tmp.left;
+      }
+    }
+
+    return isFound;
+  }
 }
 
 function _buildTree(arr, start, end) {
@@ -61,17 +79,17 @@ export const getHeight = (node) => {
   return Math.max(getHeight(node.left), getHeight(node.right)) + 1;
 };
 
-const prettyPrint = (node, prefix = "", isLeft = true) => {
-  if (node === null || node === undefined) {
-    return;
-  }
+//  ---- For visualizing results ----
+// const prettyPrint = (node, prefix = "", isLeft = true) => {
+//   if (node === null || node === undefined) {
+//     return;
+//   }
 
-  prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
-  console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
-  prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
-};
+//   prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
+//   console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
+//   prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
+// };
 
-// For visualizing results
 // const tree0 = new Tree([...Array(2).keys()].map((i) => i + 1));
 // const tree1 = new Tree([...Array(4).keys()].map((i) => i + 1));
 // const tree2 = new Tree([...Array(8).keys()].map((i) => i + 1));

@@ -45,4 +45,28 @@ describe("Tree", () => {
       }
     });
   });
+
+  describe("includes", () => {
+    test("should return true for existing values and false for others", () => {
+      const tree = new Tree([10, 20, 30, 40, 50]);
+
+      expect(tree.includes(30)).toBeTruthy();
+      expect(tree.includes(10)).toBeTruthy();
+      expect(tree.includes(100)).toBeFalsy();
+    });
+
+    test("Should handle a large randomized array correctly", () => {
+      const randomArray = Array.from({ length: 100 }, () =>
+        Math.floor(Math.random() * 1000),
+      );
+      const tree = new Tree(randomArray);
+
+      randomArray.forEach((num) => {
+        expect(tree.includes(num)).toBeTruthy();
+      });
+
+      expect(tree.includes(-1)).toBeFalsy();
+      expect(tree.includes(1001)).toBeFalsy();
+    });
+  });
 });
