@@ -14,50 +14,29 @@ export class Tree {
   }
 
   includes(value) {
-    let isFound = false;
-    let tmp = this.root;
+    const checkNode = (node, value) => {
+      if (!node) return false;
+      if (node.data === value) return true;
+      if (value < node.data) return checkNode(node.left, value);
+      return checkNode(node.right, value);
+    };
 
-    while (tmp) {
-      if (tmp.data === value) {
-        isFound = true;
-        break;
-      } else if (tmp.data < value) {
-        tmp = tmp.right;
-      } else {
-        tmp = tmp.left;
-      }
-    }
-
-    return isFound;
+    return checkNode(this.root, value);
   }
 
   insert(value) {
-    let tmp = this.root;
-    let prev = null;
+    const insertNode = (node, value) => {
+      if (!node) return new Node(value);
 
-    if (!tmp) {
-      this.root = new Node(value);
-      return;
-    }
-
-    // Traverse the tree
-    while (tmp) {
-      if (tmp.data === value) {
-        return;
-      } else if (tmp.data < value) {
-        prev = tmp;
-        tmp = tmp.right;
-      } else {
-        prev = tmp;
-        tmp = tmp.left;
+      if (value < node.data) {
+        node.left = insertNode(node.left, value);
+      } else if (value > node.data) {
+        node.right = insertNode(node.right, value);
       }
-    }
+      return node;
+    };
 
-    if (prev.data > value) {
-      prev.left = new Node(value);
-    } else {
-      prev.right = new Node(value);
-    }
+    this.root = insertNode(this.root, value);
   }
 }
 
