@@ -1,4 +1,5 @@
-import { Tree, getHeight } from "./bst";
+import { Tree } from "./bst";
+import { getHeight } from "./bstHelpers";
 
 describe("Tree", () => {
   describe("Root tree", () => {
