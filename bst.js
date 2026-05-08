@@ -1,4 +1,4 @@
-import { _sort, _buildTree } from "./bstHelpers";
+import { _sort, _buildTree, findMin } from "./bstHelpers";
 
 export class Node {
   constructor(value) {
@@ -40,9 +40,32 @@ export class Tree {
 
     this.root = insertNode(this.root, value);
   }
+
+  deleteItem(value) {
+    const del = (node, value) => {
+      if (!node) return null;
+
+      if (value < node.data) {
+        node.left = del(node.left, value);
+      } else if (value > node.data) {
+        node.right = del(node.right, value);
+      } else {
+        if (node.left === null) return node.right;
+        if (node.right === null) return node.left;
+
+        const tempNode = findMin(node.right);
+        node.data = tempNode.data;
+        node.right = del(node.right, tempNode.data);
+      }
+      return node;
+    };
+
+    this.root = del(this.root, value);
+  }
 }
 
 //  ---- For visualizing results ----
+// import { getHeight } from "./bstHelpers";
 // const prettyPrint = (node, prefix = "", isLeft = true) => {
 //   if (node === null || node === undefined) {
 //     return;

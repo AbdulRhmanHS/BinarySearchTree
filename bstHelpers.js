@@ -17,6 +17,7 @@ export function _buildTree(arr, start, end) {
 }
 
 export function _sort(arr) {
+  if (!arr) return;
   const size = arr.length;
   const mid = Math.floor(size / 2);
   let merged = [];
@@ -45,4 +46,9 @@ export function _sort(arr) {
 export function getHeight(node) {
   if (node === null) return -1;
   return Math.max(getHeight(node.left), getHeight(node.right)) + 1;
+}
+
+export function findMin(node) {
+  if (!node.left) return node;
+  return findMin(node.left);
 }

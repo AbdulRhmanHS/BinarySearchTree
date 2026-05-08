@@ -136,4 +136,45 @@ describe("Tree", () => {
       expect(tree.root.right.data).toBe(5);
     });
   });
+
+  describe("deleteItem", () => {
+    test("should delete the node with the specified value", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      tree.deleteItem(8);
+
+      expect(tree.includes(8)).toBeFalsy();
+    });
+
+    test("should do nothing when the value is not found", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      const treeCopy = JSON.parse(JSON.stringify(tree.root));
+
+      tree.deleteItem(9);
+      expect(tree.root).toEqual(treeCopy);
+    });
+
+    test("should promote the child when deleting a node with one child", () => {
+      const tree = new Tree();
+      tree.insert(50);
+      tree.insert(30);
+      tree.insert(20);
+
+      tree.deleteItem(30);
+
+      expect(tree.root.data).toBe(50);
+      expect(tree.root.left.data).toBe(20);
+      expect(tree.root.left.left).toBeNull();
+    });
+
+    test("should replace with in-order successor when deleting node with two children", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      const expectedTree = new Tree();
+      [5, 6, 2, 3, 1, 7, 8].forEach((item) => expectedTree.insert(item));
+      tree.deleteItem(4);
+
+      expect(tree.root.data).toBe(5);
+      expect(tree.root.right.left).toBeNull();
+      expect(tree).toEqual(expectedTree);
+    });
+  });
 });
