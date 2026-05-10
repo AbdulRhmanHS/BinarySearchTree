@@ -1,4 +1,4 @@
-import { Node } from "./bst";
+import { Node } from "./bst.js";
 
 export function _buildTree(arr, start, end) {
   let mid = Math.floor((start + end) / 2);

@@ -138,11 +138,12 @@ describe("Tree", () => {
   });
 
   describe("deleteItem", () => {
-    test("should delete the node with the specified value", () => {
+    test("should delete the leaf node with the specified value", () => {
       const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
       tree.deleteItem(8);
 
       expect(tree.includes(8)).toBeFalsy();
+      expect(getHeight(tree.root)).toBe(2);
     });
 
     test("should do nothing when the value is not found", () => {
@@ -175,6 +176,55 @@ describe("Tree", () => {
       expect(tree.root.data).toBe(5);
       expect(tree.root.right.left).toBeNull();
       expect(tree).toEqual(expectedTree);
+    });
+  });
+
+  describe("levelOrderForEach", () => {
+    test("should throw an error when no callback is provided", () => {
+      const tree = new Tree();
+      expect(() => tree.levelOrderForEach()).toThrow(
+        new Error("Callback is required"),
+      );
+      expect(() => tree.levelOrderForEach(null)).toThrow(
+        new Error("Callback is required"),
+      );
+      expect(() => tree.levelOrderForEach(undefined)).toThrow(
+        new Error("Callback is required"),
+      );
+    });
+
+    test("should throw an error when callback is not a function", () => {
+      const tree = new Tree();
+      expect(() => tree.levelOrderForEach(0)).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+      expect(() => tree.levelOrderForEach("string")).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+      expect(() => tree.levelOrderForEach({})).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+    });
+
+    test("should call the callback on each value", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      tree.levelOrderForEach((node) => {
+        node.data *= 2;
+      });
+      const expectedTree = new Tree();
+      [8, 4, 12, 2, 6, 10, 14, 16].forEach((item) => expectedTree.insert(item));
+
+      expect(tree).toEqual(expectedTree);
+    });
+
+    test("should call the callback in breadth-first level order", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      let arr = [];
+      tree.levelOrderForEach((node) => {
+        arr.push(node.data);
+      });
+
+      expect(arr).toEqual([4, 2, 6, 1, 3, 5, 7, 8]);
     });
   });
 });

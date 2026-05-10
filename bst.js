@@ -1,4 +1,4 @@
-import { _sort, _buildTree, findMin } from "./bstHelpers";
+import { _sort, _buildTree, findMin } from "./bstHelpers.js";
 
 export class Node {
   constructor(value) {
@@ -62,10 +62,28 @@ export class Tree {
 
     this.root = del(this.root, value);
   }
+
+  levelOrderForEach(callback) {
+    if (callback === undefined || callback === null) {
+      throw new Error("Callback is required");
+    }
+    if (typeof callback !== "function") {
+      throw new TypeError("Callback must be a function");
+    }
+
+    let queue = [this.root];
+    while (queue.length > 0) {
+      let current = queue.shift();
+      callback(current);
+
+      if (current.left) queue.push(current.left);
+      if (current.right) queue.push(current.right);
+    }
+  }
 }
 
 //  ---- For visualizing results ----
-// import { getHeight } from "./bstHelpers";
+// import { getHeight } from "./bstHelpers.js";
 // const prettyPrint = (node, prefix = "", isLeft = true) => {
 //   if (node === null || node === undefined) {
 //     return;

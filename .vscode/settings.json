@@ -1,3 +1,6 @@
 {
-  "cSpell.ignoreWords": ["Rahman", "binarysearchtree", "linkedlist"]
+  "cSpell.ignoreWords": ["Rahman", "binarysearchtree", "linkedlist"],
+  "js/ts.preferences.includePackageJsonAutoImports": "off",
+  "js/ts.suggest.autoImports": false,
+  "js/ts.tsserver.automaticTypeAcquisition.enabled": false
 }
