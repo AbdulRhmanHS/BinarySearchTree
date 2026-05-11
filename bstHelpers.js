@@ -43,11 +43,6 @@ export function _sort(arr) {
   return merged.concat(left.slice(i)).concat(right.slice(j));
 }
 
-export function getHeight(node) {
-  if (node === null) return -1;
-  return Math.max(getHeight(node.left), getHeight(node.right)) + 1;
-}
-
 export function findMin(node) {
   if (!node.left) return node;
   return findMin(node.left);

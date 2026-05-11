@@ -1,5 +1,4 @@
 import { Tree } from "./bst";
-import { getHeight } from "./bstHelpers";
 
 describe("Tree", () => {
   describe("Root tree", () => {
@@ -42,7 +41,7 @@ describe("Tree", () => {
       const trees = [tree0, tree1, tree2, tree3];
 
       for (let i = 0; i < trees.length; i++) {
-        expect(getHeight(trees[i].root)).toBe(i + 1);
+        expect(trees[i].height(trees[i].root)).toBe(i + 1);
       }
     });
   });
@@ -143,7 +142,7 @@ describe("Tree", () => {
       tree.deleteItem(8);
 
       expect(tree.includes(8)).toBeFalsy();
-      expect(getHeight(tree.root)).toBe(2);
+      expect(tree.height(tree.root)).toBe(2);
     });
 
     test("should do nothing when the value is not found", () => {
@@ -372,6 +371,69 @@ describe("Tree", () => {
       });
 
       expect(arr).toEqual([1, 3, 2, 5, 8, 7, 6, 4]);
+    });
+  });
+
+  describe("height", () => {
+    test("should return -1 for null node", () => {
+      const tree = new Tree([]);
+      expect(tree.height(null)).toBe(-1);
+    });
+
+    test("should return 0 for single node tree", () => {
+      const tree = new Tree([5]);
+      expect(tree.height(tree.root)).toBe(0);
+    });
+
+    test("should return correct height for balanced tree", () => {
+      const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+      expect(tree.height(tree.root)).toBe(2);
+    });
+  });
+
+  describe("depth", () => {
+    test("should return 0 for root node", () => {
+      const tree = new Tree([5]);
+      expect(tree.depth(tree.root)).toBe(0);
+    });
+
+    test("should return correct depth for left child", () => {
+      const tree = new Tree([10, 5]);
+      expect(tree.root.left).toBeNull();
+      expect(tree.depth(tree.root.right)).toBe(1);
+    });
+
+    test("should return correct depth for right child", () => {
+      const tree = new Tree([10, 15]);
+      expect(tree.depth(tree.root.right)).toBe(1);
+    });
+
+    test("should return correct depth for deep left subtree", () => {
+      const tree = new Tree();
+      [10, 5, 3, 2, 1].forEach((val) => tree.insert(val));
+      expect(tree.depth(tree.root.left.left.left.left)).toBe(4);
+    });
+
+    test("should return correct depth for deep right subtree", () => {
+      const tree = new Tree();
+      [1, 2, 3, 4, 5].forEach((val) => tree.insert(val));
+      expect(tree.depth(tree.root.right.right.right.right)).toBe(4);
+    });
+
+    test("should handle depth for nodes with same value at different positions", () => {
+      const tree = new Tree();
+      [10, 5, 15, 5, 15].forEach((val) => tree.insert(val));
+
+      const leftNode = tree.root.left;
+      const rightNode = tree.root.right;
+
+      expect(tree.depth(leftNode)).toBe(1);
+      expect(tree.depth(rightNode)).toBe(1);
+    });
+
+    test("should return undefined for null node", () => {
+      const tree = new Tree([1, 2, 3]);
+      expect(tree.depth(null)).toBeUndefined();
     });
   });
 });

@@ -134,10 +134,26 @@ export class Tree {
 
     postOrder(this.root);
   }
+
+  height(node) {
+    if (node === null) return -1;
+    return Math.max(this.height(node.left), this.height(node.right)) + 1;
+  }
+
+  depth(node) {
+    if (!node) return;
+
+    const getDepth = (root, value) => {
+      if (!root || root.data === value) return 0;
+      if (value < root.data) return getDepth(root.left, value) + 1;
+      return getDepth(root.right, value) + 1;
+    };
+
+    return getDepth(this.root, node.data);
+  }
 }
 
 //  ---- For visualizing results ----
-// import { getHeight } from "./bstHelpers.js";
 // const prettyPrint = (node, prefix = "", isLeft = true) => {
 //   if (node === null || node === undefined) {
 //     return;
@@ -148,14 +164,8 @@ export class Tree {
 //   prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
 // };
 
-// const tree0 = new Tree([...Array(2).keys()].map((i) => i + 1));
-// const tree1 = new Tree([...Array(4).keys()].map((i) => i + 1));
-// const tree2 = new Tree([...Array(8).keys()].map((i) => i + 1));
-// const tree3 = new Tree([...Array(16).keys()].map((i) => i + 1));
+// const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
 
-// const trees = [tree0, tree1, tree2, tree3];
-
-// for (const tree of trees) {
-//   console.log(`Height = ${getHeight(tree.root)}`);
-//   prettyPrint(tree.root);
-// }
+// prettyPrint(tree.root);
+// console.log(tree.height(tree.root));
+// console.log(tree.depth(tree.root.right.right.right));
