@@ -227,4 +227,151 @@ describe("Tree", () => {
       expect(arr).toEqual([4, 2, 6, 1, 3, 5, 7, 8]);
     });
   });
+
+  describe("preOrderForEach", () => {
+    test("should throw an error when no callback is provided", () => {
+      const tree = new Tree();
+      expect(() => tree.preOrderForEach()).toThrow(
+        new Error("Callback is required"),
+      );
+      expect(() => tree.preOrderForEach(null)).toThrow(
+        new Error("Callback is required"),
+      );
+      expect(() => tree.preOrderForEach(undefined)).toThrow(
+        new Error("Callback is required"),
+      );
+    });
+
+    test("should throw an error when callback is not a function", () => {
+      const tree = new Tree();
+      expect(() => tree.preOrderForEach(0)).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+      expect(() => tree.preOrderForEach("string")).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+      expect(() => tree.preOrderForEach({})).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+    });
+
+    test("should call the callback on each value", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      tree.preOrderForEach((node) => {
+        node.data *= 2;
+      });
+      const expectedTree = new Tree();
+      [8, 4, 12, 2, 6, 10, 14, 16].forEach((item) => expectedTree.insert(item));
+
+      expect(tree).toEqual(expectedTree);
+    });
+
+    test("should call the callback in pre-order depth level order", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      let arr = [];
+      tree.preOrderForEach((node) => {
+        arr.push(node.data);
+      });
+
+      expect(arr).toEqual([4, 2, 1, 3, 6, 5, 7, 8]);
+    });
+  });
+
+  describe("inOrderForEach", () => {
+    test("should throw an error when no callback is provided", () => {
+      const tree = new Tree();
+      expect(() => tree.inOrderForEach()).toThrow(
+        new Error("Callback is required"),
+      );
+      expect(() => tree.inOrderForEach(null)).toThrow(
+        new Error("Callback is required"),
+      );
+      expect(() => tree.inOrderForEach(undefined)).toThrow(
+        new Error("Callback is required"),
+      );
+    });
+
+    test("should throw an error when callback is not a function", () => {
+      const tree = new Tree();
+      expect(() => tree.inOrderForEach(0)).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+      expect(() => tree.inOrderForEach("string")).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+      expect(() => tree.inOrderForEach({})).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+    });
+
+    test("should call the callback on each value", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      tree.inOrderForEach((node) => {
+        node.data *= 2;
+      });
+      const expectedTree = new Tree();
+      [8, 4, 12, 2, 6, 10, 14, 16].forEach((item) => expectedTree.insert(item));
+
+      expect(tree).toEqual(expectedTree);
+    });
+
+    test("should call the callback in breadth-first in order", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      let arr = [];
+      tree.inOrderForEach((node) => {
+        arr.push(node.data);
+      });
+
+      expect(arr).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    });
+  });
+
+  describe("postOrderForEach", () => {
+    test("should throw an error when no callback is provided", () => {
+      const tree = new Tree();
+      expect(() => tree.postOrderForEach()).toThrow(
+        new Error("Callback is required"),
+      );
+      expect(() => tree.postOrderForEach(null)).toThrow(
+        new Error("Callback is required"),
+      );
+      expect(() => tree.postOrderForEach(undefined)).toThrow(
+        new Error("Callback is required"),
+      );
+    });
+
+    test("should throw an error when callback is not a function", () => {
+      const tree = new Tree();
+      expect(() => tree.postOrderForEach(0)).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+      expect(() => tree.postOrderForEach("string")).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+      expect(() => tree.postOrderForEach({})).toThrow(
+        new TypeError("Callback must be a function"),
+      );
+    });
+
+    test("should call the callback on each value", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      tree.postOrderForEach((node) => {
+        node.data *= 2;
+      });
+      const expectedTree = new Tree();
+      [8, 4, 12, 2, 6, 10, 14, 16].forEach((item) => expectedTree.insert(item));
+
+      expect(tree).toEqual(expectedTree);
+    });
+
+    test("should call the callback in breadth-first post order", () => {
+      const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
+      let arr = [];
+      tree.postOrderForEach((node) => {
+        arr.push(node.data);
+      });
+
+      expect(arr).toEqual([1, 3, 2, 5, 8, 7, 6, 4]);
+    });
+  });
 });

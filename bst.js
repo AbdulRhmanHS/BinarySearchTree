@@ -80,6 +80,60 @@ export class Tree {
       if (current.right) queue.push(current.right);
     }
   }
+
+  preOrderForEach(callback) {
+    if (callback === undefined || callback === null) {
+      throw new Error("Callback is required");
+    }
+    if (typeof callback !== "function") {
+      throw new TypeError("Callback must be a function");
+    }
+
+    preOrder = (root) => {
+      if (!root) return;
+      callback(root);
+      preOrder(root.left);
+      preOrder(root.right);
+    };
+
+    preOrder(this.root);
+  }
+
+  inOrderForEach(callback) {
+    if (callback === undefined || callback === null) {
+      throw new Error("Callback is required");
+    }
+    if (typeof callback !== "function") {
+      throw new TypeError("Callback must be a function");
+    }
+
+    inOrder = (root) => {
+      if (!root) return;
+      inOrder(root.left);
+      callback(root);
+      inOrder(root.right);
+    };
+
+    inOrder(this.root);
+  }
+
+  postOrderForEach(callback) {
+    if (callback === undefined || callback === null) {
+      throw new Error("Callback is required");
+    }
+    if (typeof callback !== "function") {
+      throw new TypeError("Callback must be a function");
+    }
+
+    postOrder = (root) => {
+      if (!root) return;
+      postOrder(root.left);
+      postOrder(root.right);
+      callback(root);
+    };
+
+    postOrder(this.root);
+  }
 }
 
 //  ---- For visualizing results ----
