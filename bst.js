@@ -143,13 +143,13 @@ export class Tree {
   depth(node) {
     if (!node) return;
 
-    const getDepth = (root, value) => {
-      if (!root || root.data === value) return 0;
-      if (value < root.data) return getDepth(root.left, value) + 1;
-      return getDepth(root.right, value) + 1;
+    const getDepth = (root) => {
+      if (!root || node.data === root.data) return 0;
+      if (node.data < root.data) return getDepth(root.left) + 1;
+      return getDepth(root.right) + 1;
     };
 
-    return getDepth(this.root, node.data);
+    return getDepth(this.root);
   }
 }
 
