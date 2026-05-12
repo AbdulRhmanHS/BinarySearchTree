@@ -151,6 +151,15 @@ export class Tree {
 
     return getDepth(this.root);
   }
+
+  isBalanced(node = this.root) {
+    if (!node) return true;
+    return (
+      Math.abs(this.height(node.left) - this.height(node.right)) <= 1 &&
+      this.isBalanced(node.left) &&
+      this.isBalanced(node.right)
+    );
+  }
 }
 
 //  ---- For visualizing results ----

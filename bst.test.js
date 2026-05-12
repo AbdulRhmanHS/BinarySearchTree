@@ -436,4 +436,87 @@ describe("Tree", () => {
       expect(tree.depth(null)).toBeUndefined();
     });
   });
+
+  describe("isBalanced", () => {
+    test("should return true for empty tree", () => {
+      const tree = new Tree([]);
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should return true for single node tree", () => {
+      const tree = new Tree([5]);
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should return true for perfectly balanced tree", () => {
+      const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should return true for tree with height difference of 1", () => {
+      const tree = new Tree([1, 2, 3, 4, 5]);
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should return false for left-heavy unbalanced tree", () => {
+      const tree = new Tree();
+      [5, 4, 3, 2, 1].forEach((val) => tree.insert(val));
+      expect(tree.isBalanced()).toBeFalsy();
+    });
+
+    test("should return false for right-heavy unbalanced tree", () => {
+      const tree = new Tree();
+      [1, 2, 3, 4, 5].forEach((val) => tree.insert(val));
+      expect(tree.isBalanced()).toBeFalsy();
+    });
+
+    test("should return false for tree with unbalanced subtree", () => {
+      const tree = new Tree();
+      tree.insert(10);
+      tree.insert(5);
+      tree.insert(15);
+      tree.insert(2);
+      tree.insert(1);
+      expect(tree.isBalanced()).toBeFalsy();
+    });
+
+    test("should return true after rebalancing operations", () => {
+      const tree = new Tree();
+      [10, 5, 15, 3, 7, 12, 18].forEach((val) => tree.insert(val));
+      expect(tree.isBalanced()).toBeTruthy();
+
+      tree.insert(1);
+      tree.insert(0);
+      tree.insert(-1);
+      expect(tree.isBalanced()).toBeFalsy();
+
+      tree.deleteItem(-1);
+      tree.deleteItem(0);
+      tree.deleteItem(1);
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should work correctly on specific nodes", () => {
+      const tree = new Tree();
+      [10, 5, 15, 3, 7, 12, 18].forEach((val) => tree.insert(val));
+
+      expect(tree.isBalanced(tree.root)).toBeTruthy();
+      expect(tree.isBalanced(tree.root.left)).toBeTruthy();
+      expect(tree.isBalanced(tree.root.right)).toBeTruthy();
+    });
+
+    test("should handle complex tree structure", () => {
+      const tree = new Tree();
+      [20, 10, 30, 5, 15, 25, 35, 3, 7].forEach((val) => tree.insert(val));
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should return false for deeply nested unbalanced tree", () => {
+      const tree = new Tree();
+      for (let i = 0; i < 10; i++) {
+        tree.insert(i);
+      }
+      expect(tree.isBalanced()).toBeFalsy();
+    });
+  });
 });
