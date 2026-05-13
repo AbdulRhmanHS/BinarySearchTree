@@ -519,4 +519,135 @@ describe("Tree", () => {
       expect(tree.isBalanced()).toBeFalsy();
     });
   });
+
+  describe("rebalance", () => {
+    test("should do nothing when tree is already balanced", () => {
+      const tree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+      const originalRoot = JSON.stringify(tree.root);
+
+      tree.rebalance();
+
+      expect(JSON.stringify(tree.root)).toBe(originalRoot);
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should balance a left-heavy unbalanced tree", () => {
+      const tree = new Tree();
+      [5, 4, 3, 2, 1].forEach((val) => tree.insert(val));
+
+      expect(tree.isBalanced()).toBeFalsy();
+
+      tree.rebalance();
+
+      expect(tree.isBalanced()).toBeTruthy();
+      expect(tree.height(tree.root)).toBeLessThanOrEqual(2);
+    });
+
+    test("should balance a right-heavy unbalanced tree", () => {
+      const tree = new Tree();
+      [1, 2, 3, 4, 5].forEach((val) => tree.insert(val));
+
+      expect(tree.isBalanced()).toBeFalsy();
+
+      tree.rebalance();
+
+      expect(tree.isBalanced()).toBeTruthy();
+      expect(tree.height(tree.root)).toBeLessThanOrEqual(2);
+    });
+
+    test("should preserve all values after rebalancing", () => {
+      const tree = new Tree();
+      const values = [10, 5, 15, 3, 7, 12, 18, 1, 20];
+      values.forEach((val) => tree.insert(val));
+
+      tree.rebalance();
+
+      values.forEach((val) => {
+        expect(tree.includes(val)).toBeTruthy();
+      });
+    });
+
+    test("should handle empty tree", () => {
+      const tree = new Tree([]);
+
+      expect(() => tree.rebalance()).not.toThrow();
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should handle single node tree", () => {
+      const tree = new Tree([5]);
+      const originalRoot = JSON.stringify(tree.root);
+
+      tree.rebalance();
+
+      expect(JSON.stringify(tree.root)).toBe(originalRoot);
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should reduce height of deeply unbalanced tree", () => {
+      const tree = new Tree();
+      for (let i = 0; i < 15; i++) {
+        tree.insert(i);
+      }
+
+      const originalHeight = tree.height(tree.root);
+      expect(tree.isBalanced()).toBeFalsy();
+
+      tree.rebalance();
+
+      expect(tree.height(tree.root)).toBeLessThan(originalHeight);
+      expect(tree.isBalanced()).toBeTruthy();
+    });
+
+    test("should maintain BST property after rebalancing", () => {
+      const tree = new Tree();
+      [50, 30, 70, 20, 40, 60, 80, 10, 90].forEach((val) => tree.insert(val));
+
+      tree.rebalance();
+
+      const validateBST = (node, min = -Infinity, max = Infinity) => {
+        if (!node) return true;
+        if (node.data <= min || node.data >= max) return false;
+        return (
+          validateBST(node.left, min, node.data) &&
+          validateBST(node.right, node.data, max)
+        );
+      };
+
+      expect(validateBST(tree.root)).toBeTruthy();
+    });
+
+    test("should handle tree with duplicate insertions", () => {
+      const tree = new Tree([1, 2, 3]);
+      tree.insert(1);
+      tree.insert(2);
+      tree.insert(3);
+
+      tree.rebalance();
+
+      expect(tree.isBalanced()).toBeTruthy();
+      expect(tree.includes(1)).toBeTruthy();
+      expect(tree.includes(2)).toBeTruthy();
+      expect(tree.includes(3)).toBeTruthy();
+    });
+
+    test("should work correctly after multiple insertions and deletions", () => {
+      const tree = new Tree([10, 5, 15]);
+      tree.insert(20);
+      tree.insert(25);
+      tree.insert(30);
+      tree.deleteItem(5);
+      tree.deleteItem(10);
+
+      expect(tree.isBalanced()).toBeFalsy();
+
+      tree.rebalance();
+
+      expect(tree.isBalanced()).toBeTruthy();
+      expect(tree.includes(15)).toBeTruthy();
+      expect(tree.includes(20)).toBeTruthy();
+      expect(tree.includes(25)).toBeTruthy();
+      expect(tree.includes(30)).toBeTruthy();
+    });
+  });
 });

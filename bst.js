@@ -160,21 +160,15 @@ export class Tree {
       this.isBalanced(node.right)
     );
   }
+
+  rebalance() {
+    if (this.isBalanced()) return;
+
+    let arr = [];
+    this.inOrderForEach((node) => {
+      arr.push(node.data);
+    });
+
+    this.root = _buildTree(arr, 0, arr.length - 1);
+  }
 }
-
-//  ---- For visualizing results ----
-// const prettyPrint = (node, prefix = "", isLeft = true) => {
-//   if (node === null || node === undefined) {
-//     return;
-//   }
-
-//   prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
-//   console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
-//   prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
-// };
-
-// const tree = new Tree([...Array(8).keys()].map((i) => i + 1));
-
-// prettyPrint(tree.root);
-// console.log(tree.height(tree.root));
-// console.log(tree.depth(tree.root.right.right.right));
